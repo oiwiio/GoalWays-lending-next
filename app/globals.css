@@ -530,3 +530,34 @@ h2 {
 .phone--sm .phone__img{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
 .phone--sm .phone__img.is-active{opacity:1}
 .phone--sm .phone__img.is-missing{display:none}
+
+/* данные: цели, отзывы, FAQ */
+.goals,.reviews,.faq{padding:0 0 100px;text-align:center}
+.goals .eyebrow,.reviews .eyebrow,.faq .eyebrow{margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 36px}
+.filters button{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;font:500 12px var(--font-montserrat),sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.filters button:hover{border-color:rgba(143,107,255,.7)}
+.filters button.is-on{background:#6d3df0;border-color:#6d3df0}
+.filters .filters__refresh{margin-left:8px;border-style:dashed}
+.filters button:disabled{opacity:.6;cursor:default}
+.goal-list,.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left}
+.goal,.review{padding:24px 22px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.goal__tag{display:inline-block;margin-bottom:14px;padding:3px 10px;border-radius:99px;background:rgba(109,61,240,.3);font-size:10px;font-weight:600;color:#cdbcff}
+.goal h3{font-size:14px;margin-bottom:8px}
+.goal p,.review p{font-size:12px;line-height:1.6;color:#c9c5d6}
+.goal small{display:block;margin-top:8px;font-size:11px;color:#9a95ac}
+.bar{height:6px;margin-top:18px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8f6bff,#6d3df0);transition:width .6s ease}
+.skeleton{min-height:190px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%) 0 0/200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.state{margin:8px 0 24px;font-size:13px;color:#c9c5d6}
+.state button{margin-left:6px;border:0;background:none;color:#a78bfa;font:inherit;text-decoration:underline;cursor:pointer}
+.review footer{display:flex;flex-direction:column;gap:2px;margin-top:16px;font-size:12px}
+.review footer span{color:#9a95ac;font-size:11px}
+.faq__list{max-width:720px;margin:32px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.faq details{padding:16px 20px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";transition:transform .2s;color:#a78bfa}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;font-size:12px;line-height:1.7;color:#c9c5d6}

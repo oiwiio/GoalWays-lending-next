@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { cards, contacts } from "@/content/landing";
+import { cards, contacts, links } from "@/content/landing";
 
 const delay = (s: string) => ({ "--d": s }) as CSSProperties;
 
@@ -13,6 +13,7 @@ export function Header() {
       <nav className="nav" aria-label="Основная навигация">
         <a href="#home">Главная</a>
         <a href="#solution">Решение</a>
+        <a href="#goals">Примеры</a>
         <a href="#start">Начать</a>
       </nav>
     </header>
@@ -75,8 +76,8 @@ export function Cta() {
         <h2>Стань одним из первых<br />пользователей Goal Ways</h2>
         <p>MVP готов к работе. Твой прогресс начинается с одного клика.</p>
         <div className="cta__btns">
-          <a className="btn btn--primary" href="#" rel="noopener">⬇ Скачать APK с Яндекс Диска</a>
-          <a className="btn btn--ghost" href="#" rel="noopener">Скачать APK с GitHub</a>
+          <a className="btn btn--primary" href={links.drive.href} rel="noopener">⬇ {links.drive.label}</a>
+          <a className="btn btn--ghost" href={links.github.href} rel="noopener">{links.github.label}</a>
         </div>
       </div>
       <div className="glow" aria-hidden="true" />

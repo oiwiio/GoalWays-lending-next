@@ -16,3 +16,8 @@ export const steps: Step[] = [
 ];
 
 export const contacts = ["Pachta@gmail.com", "Vik@fdsfsd.ru"];
+
+export const links = {
+  drive: { label: "Скачать APK с Гугл Диска", href: "#" },
+  github: { label: "Скачать APK с GitHub", href: "#" },
+};
