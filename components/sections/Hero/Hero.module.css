@@ -1,0 +1,120 @@
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes driftA {
+  to {
+    transform: translate(120px, -50px) scale(1.2);
+  }
+}
+@keyframes driftB {
+  to {
+    transform: translate(-110px, 70px) scale(1.15);
+  }
+}
+.wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 0 60px;
+  background: linear-gradient(180deg, #fff 0, #e3d9ff 18%, #7a4cf5 58%, #3a1c9c 78%, #09080d 100%);
+}
+.wrap > * {
+  position: relative;
+  z-index: 1;
+}
+.wrap::before,
+.wrap::after {
+  content: "";
+  position: absolute;
+  width: min(520px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+.wrap::before {
+  left: -8%;
+  top: 20%;
+  background: radial-gradient(circle, rgba(176, 140, 255, 0.55), transparent 65%);
+  animation: driftA 16s ease-in-out infinite alternate;
+}
+.wrap::after {
+  right: -8%;
+  top: -6%;
+  background: radial-gradient(circle, rgba(96, 54, 230, 0.5), transparent 65%);
+  animation: driftB 19s ease-in-out infinite alternate;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 72px 28px 0;
+  color: #111;
+}
+.text h1 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.2;
+  font-weight: 600;
+  max-width: 12em;
+}
+.text p {
+  margin: 20px 0 28px;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 30em;
+  color: #2c2540;
+}
+.text small {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+  color: #4b4560;
+}
+.text > * {
+  animation: rise 0.8s ease-out backwards;
+}
+.text > :nth-child(1) {
+  animation-delay: 0.15s;
+}
+.text > :nth-child(2) {
+  animation-delay: 0.3s;
+}
+.text > :nth-child(3) {
+  animation-delay: 0.45s;
+}
+.text > :nth-child(4) {
+  animation-delay: 0.55s;
+}
+.visual {
+  justify-self: center;
+  animation:
+    rise 0.9s 0.3s ease-out backwards,
+    float 7s 1.3s ease-in-out infinite;
+}
+@media (max-width: 768px) {
+  .wrap {
+    padding-bottom: 40px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 48px 8px 0;
+  }
+  .text h1,
+  .text p {
+    margin-inline: auto;
+  }
+}

@@ -29,17 +29,24 @@ npm start        # запуск собранной версии
 ## Структура
 
 ```
-app/            страница, layout, providers.tsx, API-роуты (app/api/*: мок)
-components/     секции и общие компоненты; у каждого рядом *.module.css
-hooks/          useSteps (шаги), useGoals (цели), useInView
-store/          Zustand: goalsFilter (выбранная категория), goalsSelectors (чистые селекторы)
-lib/            api (fetchJson), data (серверные загрузчики), queries, reveal, mock-server
-content/        данные: landing.ts (тексты, ссылки), mock.ts (цели, отзывы, FAQ)
-e2e/            сценарии Playwright
-public/assets/  логотип и скриншоты
+app/                     страница, layout, providers.tsx, API-роуты (app/api/*: мок)
+components/
+  sections/              секции страницы; в каждой папке всё для этой секции
+    Goals/                 Goals.tsx, Goals.module.css, Goals.test.tsx,
+                           useGoals.ts, goalsFilter.ts (Zustand), goalsSelectors.ts, goalsQuery.ts
+    Steps/                 Steps.tsx, Steps.module.css, Steps.test.tsx, useSteps.ts
+    Header/ Hero/ Solution/ Reviews/ Faq/ Cta/ Footer/
+  ui/                    переиспользуемые части: Button, Logo, Phone (+PhoneImage), ScrollReveal
+hooks/                   общие хуки (useInView)
+lib/                     api (fetchJson), data (серверные загрузчики), reveal, mock-server
+content/                 данные: landing.ts (тексты, ссылки), mock.ts (цели, отзывы, FAQ)
+e2e/                     сценарии Playwright
+public/assets/           логотип и скриншоты
 ```
 
-Правило: компонент только отображает. Данные берутся из `content/` и `lib/`, логика лежит в `hooks/`, фильтрация и вычисления в `store/goalsSelectors.ts`.
+Правило: в папке компонента лежит всё, что нужно только ему (стили, тесты, его хуки и селекторы).
+Снаружи компонент импортируется по папке: `import { Hero } from "@/components/sections/Hero"`.
+Если что-то начинает использоваться в двух местах, оно переезжает в `ui/`, `hooks/` или `lib/`.
 
 ## Стили
 
@@ -51,9 +58,9 @@ CSS Modules: стили компонента лежат в `Компонент.m
 - `content/mock.ts`: цели, отзывы, FAQ (отзывы тестовые, замените перед публикацией)
 - `app/api/{goals,reviews,faq,steps}`: мок-эндпоинты; `?delay=мс` и `?fail=1` имитируют задержку и ошибку
 - `lib/api.ts`, `lib/data.ts`: слой данных. Если задать `NEXT_PUBLIC_API_URL`, страница пойдёт на настоящий бэкенд
-- `hooks/useGoals.ts`: TanStack Query + Zustand + селекторы для секции целей
+- `components/sections/Goals/useGoals.ts`: TanStack Query + Zustand + селекторы для секции целей
 
-Посмотреть состояние ошибки: временно поменяйте путь в `lib/queries.ts` на `"/goals?fail=1"`.
+Посмотреть состояние ошибки: временно поменяйте путь в `components/sections/Goals/goalsQuery.ts` на `"/goals?fail=1"`.
 
 ## Тесты
 

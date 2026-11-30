@@ -1,12 +1,12 @@
-import { Cta } from "@/components/Cta";
-import { Faq } from "@/components/Faq";
-import { Footer } from "@/components/Footer";
-import { Goals } from "@/components/Goals";
-import { Hero } from "@/components/Hero";
-import { Reviews } from "@/components/Reviews";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { Solution } from "@/components/Solution";
-import { Steps } from "@/components/Steps";
+import { Cta } from "@/components/sections/Cta";
+import { Faq } from "@/components/sections/Faq";
+import { Footer } from "@/components/sections/Footer";
+import { Goals } from "@/components/sections/Goals";
+import { Hero } from "@/components/sections/Hero";
+import { Reviews } from "@/components/sections/Reviews";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { Solution } from "@/components/sections/Solution";
+import { Steps } from "@/components/sections/Steps";
 import { steps } from "@/content/landing";
 import { getFaq, getGoals, getReviews } from "@/lib/data";
 
