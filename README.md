@@ -61,12 +61,21 @@ Next.js требует папку `app/` в корне проекта для м�
 
 Новая секция: создайте виджет в `src/widgets/<имя>/` и добавьте его в `src/pages/landing/ui/LandingPage.tsx`.
 
+## Нейминг
+
+- Компоненты: `PascalCase`, стили рядом с тем же именем (`GoalCard.tsx` + `GoalCard.module.css`). Остальные файлы: `camelCase` (`fetchJson.ts`, `useSteps.ts`). Папки слайсов: `kebab-case` (`filter-goals`).
+- Функции называются глаголом: что делает и над чем (`getGoals`, `selectProgressPercent`, `respondWithMock`, `fetchOrMock`). Обработчики: `handleXxx`, булевы значения: `isXxx`, хуки: `useXxx`.
+- Никаких односимвольных имён. В колбэках имя совпадает с сущностью: `goals.map((goal) => ...)`, а не `(g) => ...`. Исключение: `_` для неиспользуемого параметра.
+- Стили импортируются как `styles`, не как `s`.
+- Поля данных пишутся словами: `question`, `answer`, `completedTasks`, а не `q`, `a`, `done`.
+- Название файла совпадает с тем, что он экспортирует: `GoalCard.tsx` экспортирует `GoalCard`.
+
 ## Данные и мок-API
 
 - Каждая сущность хранит свои мок-данные в `src/entities/<имя>/api/mock.ts`, а серверный загрузчик `getX` отдаёт их странице.
 - `src/app/api-routes`: мок-эндпоинты `/api/{goals,reviews,faq,steps}`; параметры `?delay=мс` и `?fail=1` имитируют задержку и ошибку.
 - Если задать `NEXT_PUBLIC_API_URL`, загрузчики пойдут на настоящий бэкенд, остальной код менять не нужно.
-- Тексты, ссылки на APK и контакты: `src/shared/config/site.ts`; карточки блока «Решение»: `src/widgets/solution/config/cards.ts`.
+- Тексты, ссылки на APK и контакты: `src/shared/config/siteInfo.ts`; карточки блока «Решение»: `src/widgets/solution/config/cards.ts`.
 - Отзывы в моках тестовые, замените перед публикацией.
 
 Посмотреть состояние ошибки: временно поменяйте путь в `src/entities/goal/api/goalsQuery.ts` на `"/goals?fail=1"`.
@@ -78,7 +87,7 @@ Next.js требует папку `app/` в корне проекта для м�
 
 ## TODO
 
-- [ ] Ссылки на APK (`src/shared/config/site.ts`)
+- [ ] Ссылки на APK (`src/shared/config/siteInfo.ts`)
 - [ ] Скриншоты шагов (`public/assets`, названия в `src/entities/step/api/mock.ts`)
 - [ ] Заменить тестовые отзывы
 - [ ] CI (GitHub Actions) и деплой

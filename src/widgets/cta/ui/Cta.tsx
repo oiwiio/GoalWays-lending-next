@@ -1,11 +1,11 @@
-import { links } from "@/shared/config";
+import { downloadLinks } from "@/shared/config";
 import { Button } from "@/shared/ui/Button";
-import s from "./Cta.module.css";
+import styles from "./Cta.module.css";
 
 export function Cta() {
   return (
-    <section className={s.cta} id="start">
-      <div className={`container ${s.card}`} data-reveal>
+    <section className={styles.cta} id="start">
+      <div className={`container ${styles.card}`} data-reveal>
         <span className="eyebrow">Готов начать?</span>
         <h2>
           Стань одним из первых
@@ -13,16 +13,16 @@ export function Cta() {
           пользователей Goal Ways
         </h2>
         <p>MVP готов к работе. Твой прогресс начинается с одного клика.</p>
-        <div className={s.btns}>
-          <Button compact href={links.drive.href} rel="noopener">
-            ⬇ {links.drive.label}
+        <div className={styles.buttons}>
+          <Button compact href={downloadLinks.drive.href} rel="noopener">
+            ⬇ {downloadLinks.drive.label}
           </Button>
-          <Button compact variant="ghost" href={links.github.href} rel="noopener">
-            {links.github.label}
+          <Button compact variant="ghost" href={downloadLinks.github.href} rel="noopener">
+            {downloadLinks.github.label}
           </Button>
         </div>
       </div>
-      <div className={s.glow} aria-hidden="true" />
+      <div className={styles.glow} aria-hidden="true" />
     </section>
   );
 }

@@ -1,14 +1,14 @@
-import { FaqItemView, type FaqItem } from "@/entities/faq";
-import s from "./Faq.module.css";
+import { FaqItem, type FaqEntry } from "@/entities/faq";
+import styles from "./Faq.module.css";
 
-export function Faq({ items }: { items: FaqItem[] }) {
+export function Faq({ items }: { items: FaqEntry[] }) {
   return (
-    <section className={`container ${s.section}`} id="faq" data-reveal>
+    <section className={`container ${styles.section}`} id="faq" data-reveal>
       <span className="eyebrow">Частые вопросы</span>
       <h2>Остались вопросы?</h2>
-      <div className={s.list}>
-        {items.map((f) => (
-          <FaqItemView key={f.id} item={f} />
+      <div className={styles.list}>
+        {items.map((entry) => (
+          <FaqItem key={entry.id} item={entry} />
         ))}
       </div>
     </section>

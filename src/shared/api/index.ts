@@ -1,2 +1,2 @@
-export { API_URL, fetchJson } from "./client";
-export { load } from "./loader";
+export { API_URL, fetchJson } from "./fetchJson";
+export { fetchOrMock } from "./fetchOrMock";

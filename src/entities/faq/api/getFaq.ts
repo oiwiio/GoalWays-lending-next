@@ -1,5 +1,5 @@
-import { load } from "@/shared/api";
+import { fetchOrMock } from "@/shared/api";
 import { faqMock } from "./mock";
-import type { FaqItem } from "../model/types";
+import type { FaqEntry } from "../model/types";
 
-export const getFaq = () => load<FaqItem[]>("/faq", faqMock);
+export const getFaq = () => fetchOrMock<FaqEntry[]>("/faq", faqMock);

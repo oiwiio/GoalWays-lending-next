@@ -3,6 +3,6 @@ export type Goal = {
   title: string;
   category: string;
   description: string;
-  done: number;
-  total: number;
+  completedTasks: number;
+  totalTasks: number;
 };

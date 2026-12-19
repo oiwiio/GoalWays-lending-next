@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import s from "./Phone.module.css";
+import styles from "./Phone.module.css";
 
 type Props = { src: string; alt: string; active?: boolean; stacked?: boolean; lazy?: boolean };
 
@@ -8,7 +8,9 @@ type Props = { src: string; alt: string; active?: boolean; stacked?: boolean; la
 export function PhoneImage({ src, alt, active = true, stacked, lazy }: Props) {
   const [missing, setMissing] = useState(false);
   if (missing) return null;
-  const cls = [s.img, stacked && s.stacked, active && s.active].filter(Boolean).join(" ");
+  const cls = [styles.img, stacked && styles.stacked, active && styles.active]
+    .filter(Boolean)
+    .join(" ");
   return (
     <img
       className={cls}

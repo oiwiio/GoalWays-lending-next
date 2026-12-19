@@ -21,7 +21,7 @@
   transform: translateX(-50%);
   z-index: 1;
 }
-.sm {
+.small {
   width: 170px;
   border-width: 5px;
   border-radius: 28px;
@@ -34,39 +34,39 @@
   flex-direction: column;
   gap: 8px;
 }
-.l {
+.line {
   display: block;
   height: 7px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.85);
 }
-.l.b {
+.line.accent {
   height: 14px;
   width: 30%;
   background: #6d3df0;
   margin-bottom: 6px;
 }
-.w40 {
+.widthShort {
   width: 40%;
 }
-.w60 {
+.widthMedium {
   width: 60%;
 }
-.w90 {
+.widthLong {
   width: 90%;
 }
-.grid3 {
+.tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   margin: 14px 0;
 }
-.grid3 i {
+.tiles i {
   height: 42px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.1);
 }
-.box {
+.banner {
   flex: 1;
   border-radius: 10px;
   background: linear-gradient(135deg, #6d3df0, #3a1c9c);

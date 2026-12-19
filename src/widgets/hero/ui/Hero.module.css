@@ -23,18 +23,18 @@
     transform: translate(-110px, 70px) scale(1.15);
   }
 }
-.wrap {
+.background {
   position: relative;
   overflow: hidden;
   padding: 24px 0 60px;
   background: linear-gradient(180deg, #fff 0, #e3d9ff 18%, #7a4cf5 58%, #3a1c9c 78%, #09080d 100%);
 }
-.wrap > * {
+.background > * {
   position: relative;
   z-index: 1;
 }
-.wrap::before,
-.wrap::after {
+.background::before,
+.background::after {
   content: "";
   position: absolute;
   width: min(520px, 80vw);
@@ -44,13 +44,13 @@
   pointer-events: none;
   z-index: 0;
 }
-.wrap::before {
+.background::before {
   left: -8%;
   top: 20%;
   background: radial-gradient(circle, rgba(176, 140, 255, 0.55), transparent 65%);
   animation: driftA 16s ease-in-out infinite alternate;
 }
-.wrap::after {
+.background::after {
   right: -8%;
   top: -6%;
   background: radial-gradient(circle, rgba(96, 54, 230, 0.5), transparent 65%);
@@ -105,7 +105,7 @@
     float 7s 1.3s ease-in-out infinite;
 }
 @media (max-width: 768px) {
-  .wrap {
+  .background {
     padding-bottom: 40px;
   }
   .hero {

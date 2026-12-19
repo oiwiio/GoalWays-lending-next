@@ -1,4 +1,4 @@
 import { goalsMock } from "@/entities/goal";
-import { mockResponse } from "./mock-response";
+import { respondWithMock } from "./respondWithMock";
 
-export const GET = (req: Request) => mockResponse(req, goalsMock);
+export const GET = (req: Request) => respondWithMock(req, goalsMock);

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ALL, goalsMock as goals } from "@/entities/goal";
+import { ALL_CATEGORIES, goalsMock as goals } from "@/entities/goal";
 import { fetchJson } from "@/shared/api";
 import { useGoalsFilter } from "@/features/filter-goals";
 import { Goals } from "./Goals";
@@ -17,13 +17,13 @@ function renderGoals(initial = goals) {
   });
   return render(
     <QueryClientProvider client={client}>
-      <Goals initial={initial} />
+      <Goals initialGoals={initial} />
     </QueryClientProvider>,
   );
 }
 
 beforeEach(() => {
-  useGoalsFilter.setState({ category: ALL });
+  useGoalsFilter.setState({ activeCategory: ALL_CATEGORIES });
   vi.mocked(fetchJson).mockReset();
 });
 

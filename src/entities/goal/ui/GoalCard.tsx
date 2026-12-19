@@ -1,18 +1,22 @@
-import { selectProgress } from "../model/selectors";
+import { selectProgressPercent } from "../model/selectors";
 import type { Goal } from "../model/types";
-import s from "./GoalCard.module.css";
+import styles from "./GoalCard.module.css";
 
-export function GoalCard({ goal: g }: { goal: Goal }) {
+export function GoalCard({ goal }: { goal: Goal }) {
   return (
-    <li className={s.goal}>
-      <span className={s.tag}>{g.category}</span>
-      <h3>{g.title}</h3>
-      <p>{g.description}</p>
-      <div className={s.bar} role="img" aria-label={`Выполнено ${g.done} из ${g.total}`}>
-        <i style={{ width: `${selectProgress(g)}%` }} />
+    <li className={styles.goal}>
+      <span className={styles.tag}>{goal.category}</span>
+      <h3>{goal.title}</h3>
+      <p>{goal.description}</p>
+      <div
+        className={styles.bar}
+        role="img"
+        aria-label={`Выполнено ${goal.completedTasks} из ${goal.totalTasks}`}
+      >
+        <i style={{ width: `${selectProgressPercent(goal)}%` }} />
       </div>
       <small>
-        {g.done} из {g.total} задач
+        {goal.completedTasks} из {goal.totalTasks} задач
       </small>
     </li>
   );
