@@ -1,6 +1,6 @@
-# Goal Ways — лендинг (Next.js)
+# Goal Ways — лендинг (Next.js + FSD)
 
-Лендинг мобильного приложения Goal Ways. Next.js (App Router) + TypeScript, SSR, мок-данные в `content/`.
+Лендинг мобильного приложения Goal Ways. Next.js (App Router) + TypeScript, SSR, архитектура Feature-Sliced Design, мок-данные.
 
 ## Быстрый старт
 
@@ -15,61 +15,70 @@ npm start        # запуск собранной версии
 
 ## Скрипты
 
-| Команда                | Что делает                                                        |
-| ---------------------- | ----------------------------------------------------------------- |
-| `npm run lint`         | ESLint (правила Next.js + TypeScript)                             |
-| `npm run lint:fix`     | ESLint с автоисправлением                                         |
-| `npm run typecheck`    | Проверка типов (`tsc --noEmit`)                                   |
-| `npm run format`       | Prettier: отформатировать                                         |
-| `npm run format:check` | Prettier: только проверить                                        |
-| `npm test`             | Unit-тесты (Vitest + Testing Library)                             |
-| `npm run test:watch`   | Vitest в режиме наблюдения                                        |
-| `npm run test:e2e`     | E2E (Playwright), перед первым запуском: `npx playwright install` |
+| Команда             | Что делает                                                        |
+| ------------------- | ----------------------------------------------------------------- |
+| `npm run lint`      | ESLint (правила Next.js + TypeScript)                             |
+| `npm run fsd`       | Steiger: проверка архитектуры FSD (слои, публичные API, сегменты) |
+| `npm run typecheck` | Проверка типов (`tsc --noEmit`)                                   |
+| `npm run format`    | Prettier: отформатировать (`format:check`: только проверить)      |
+| `npm test`          | Unit-тесты (Vitest + Testing Library)                             |
+| `npm run test:e2e`  | E2E (Playwright), перед первым запуском: `npx playwright install` |
 
-## Структура
+## Архитектура (Feature-Sliced Design)
+
+Код лежит в `src/` по слоям. Слой может импортировать только из слоёв **ниже** себя, а слайсы одного слоя друг о друге не знают:
 
 ```
-app/                     страница, layout, providers.tsx, API-роуты (app/api/*: мок)
-components/
-  sections/              секции страницы; в каждой папке всё для этой секции
-    Goals/                 Goals.tsx, Goals.module.css, Goals.test.tsx,
-                           useGoals.ts, goalsFilter.ts (Zustand), goalsSelectors.ts, goalsQuery.ts
-    Steps/                 Steps.tsx, Steps.module.css, Steps.test.tsx, useSteps.ts
-    Header/ Hero/ Solution/ Reviews/ Faq/ Cta/ Footer/
-  ui/                    переиспользуемые части: Button, Logo, Phone (+PhoneImage), ScrollReveal
-hooks/                   общие хуки (useInView)
-lib/                     api (fetchJson), data (серверные загрузчики), reveal, mock-server
-content/                 данные: landing.ts (тексты, ссылки), mock.ts (цели, отзывы, FAQ)
-e2e/                     сценарии Playwright
-public/assets/           логотип и скриншоты
+app → pages → widgets → features → entities → shared
 ```
 
-Правило: в папке компонента лежит всё, что нужно только ему (стили, тесты, его хуки и селекторы).
-Снаружи компонент импортируется по папке: `import { Hero } from "@/components/sections/Hero"`.
-Если что-то начинает использоваться в двух местах, оно переезжает в `ui/`, `hooks/` или `lib/`.
+| Слой       | Что здесь                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| `app`      | Точка входа: корневой layout, шрифт, метаданные, провайдеры, глобальные стили, мок-API    |
+| `pages`    | Страницы: загружают данные и собирают виджеты (`landing`)                                 |
+| `widgets`  | Крупные блоки страницы: header, hero, solution, goals, steps, reviews, faq, cta, footer   |
+| `features` | Действия пользователя: `filter-goals` (фильтр целей по категориям)                        |
+| `entities` | Бизнес-сущности: `goal`, `review`, `faq`, `step` (типы, мок-данные, загрузчики, карточки) |
+| `shared`   | Всё общее: `ui` (Button, Logo, Phone, ScrollReveal), `api`, `lib`, `config`               |
 
-## Стили
+Внутри слайса код делится на сегменты по назначению: `ui`, `model` (состояние, хуки, селекторы), `api`, `config`. Снаружи слайс импортируется только через его `index.ts`:
 
-CSS Modules: стили компонента лежат в `Компонент.module.css`. В `app/globals.css` только сброс, базовая типографика и утилиты (`.container`, `.sr`, `.eyebrow`, `[data-reveal]`).
+```ts
+import { Hero } from "@/widgets/hero"; // можно
+import { Hero } from "@/widgets/hero/ui/Hero"; // нельзя
+```
+
+Алиас `@/` указывает на `src/`. Стили компонентов лежат рядом (`*.module.css`), в `src/app/styles/globals.css` только сброс и утилиты.
+
+### Точка входа
+
+Next.js требует папку `app/` в корне проекта для маршрутов, а в FSD слой `app` лежит в `src/app`. Поэтому:
+
+- `app/layout.tsx` и `app/page.tsx` в корне: тонкие файлы-переадресации (`export { ... } from "@/app/layout"` и `"@/pages/landing"`);
+- `app/api/*/route.ts`: переадресация на `src/app/api-routes`;
+- `pages/` в корне: пустая папка-заглушка, чтобы Next не принял `src/pages` за Pages Router;
+- настоящая точка входа: `src/app` (RootLayout, QueryProvider, стили), страница собирается в `src/pages/landing`.
+
+Новая секция: создайте виджет в `src/widgets/<имя>/` и добавьте его в `src/pages/landing/ui/LandingPage.tsx`.
 
 ## Данные и мок-API
 
-- `content/landing.ts`: тексты шагов и карточек, контакты, ссылки на APK
-- `content/mock.ts`: цели, отзывы, FAQ (отзывы тестовые, замените перед публикацией)
-- `app/api/{goals,reviews,faq,steps}`: мок-эндпоинты; `?delay=мс` и `?fail=1` имитируют задержку и ошибку
-- `lib/api.ts`, `lib/data.ts`: слой данных. Если задать `NEXT_PUBLIC_API_URL`, страница пойдёт на настоящий бэкенд
-- `components/sections/Goals/useGoals.ts`: TanStack Query + Zustand + селекторы для секции целей
+- Каждая сущность хранит свои мок-данные в `src/entities/<имя>/api/mock.ts`, а серверный загрузчик `getX` отдаёт их странице.
+- `src/app/api-routes`: мок-эндпоинты `/api/{goals,reviews,faq,steps}`; параметры `?delay=мс` и `?fail=1` имитируют задержку и ошибку.
+- Если задать `NEXT_PUBLIC_API_URL`, загрузчики пойдут на настоящий бэкенд, остальной код менять не нужно.
+- Тексты, ссылки на APK и контакты: `src/shared/config/site.ts`; карточки блока «Решение»: `src/widgets/solution/config/cards.ts`.
+- Отзывы в моках тестовые, замените перед публикацией.
 
-Посмотреть состояние ошибки: временно поменяйте путь в `components/sections/Goals/goalsQuery.ts` на `"/goals?fail=1"`.
+Посмотреть состояние ошибки: временно поменяйте путь в `src/entities/goal/api/goalsQuery.ts` на `"/goals?fail=1"`.
 
 ## Тесты
 
-- Unit и компоненты: Vitest + Testing Library, файлы `*.test.ts(x)` рядом с кодом.
-- Async Server Components (`app/page.tsx`) в jsdom не рендерятся, поэтому страница целиком проверяется e2e (`e2e/`).
+- Unit и компоненты: Vitest + Testing Library, файлы `*.test.ts(x)` лежат рядом с кодом.
+- Async Server Components (`LandingPage`) в jsdom не рендерятся, поэтому страница целиком проверяется e2e (`e2e/`).
 
 ## TODO
 
-- [ ] Ссылки на APK (Яндекс Диск, GitHub) в `content/landing.ts`
-- [ ] Скриншоты шагов и hero, SVG-иконки в карточках
+- [ ] Ссылки на APK (`src/shared/config/site.ts`)
+- [ ] Скриншоты шагов (`public/assets`, названия в `src/entities/step/api/mock.ts`)
 - [ ] Заменить тестовые отзывы
 - [ ] CI (GitHub Actions) и деплой

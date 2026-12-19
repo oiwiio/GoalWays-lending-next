@@ -1,0 +1,41 @@
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.section {
+  padding: 0 0 100px;
+  text-align: center;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+.skeleton {
+  min-height: 190px;
+  border-radius: 20px;
+  background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.04) 30%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.04) 70%
+    )
+    0 0/200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.state {
+  margin: 8px 0 24px;
+  font-size: 13px;
+  color: #c9c5d6;
+}
+.state button {
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  color: #a78bfa;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,37 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 36px;
+}
+.filter {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font:
+    500 12px var(--font-montserrat),
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.filter:hover {
+  border-color: rgba(143, 107, 255, 0.7);
+}
+.filterOn {
+  background: #6d3df0;
+  border-color: #6d3df0;
+}
+.refresh {
+  margin-left: 8px;
+  border-style: dashed;
+}
+.filter:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
