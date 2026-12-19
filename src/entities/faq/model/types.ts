@@ -1,1 +1,1 @@
-export type FaqItem = { id: number; q: string; a: string };
+export type FaqEntry = { id: number; question: string; answer: string };

@@ -9,8 +9,8 @@ describe("Button", () => {
         Текст
       </Button>,
     );
-    const a = screen.getByRole("link", { name: "Текст" });
-    expect(a).toHaveAttribute("href", "#x");
-    expect(a).toHaveAttribute("rel", "noopener");
+    const link = screen.getByRole("link", { name: "Текст" });
+    expect(link).toHaveAttribute("href", "#x");
+    expect(link).toHaveAttribute("rel", "noopener");
   });
 });

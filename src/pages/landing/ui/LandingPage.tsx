@@ -26,7 +26,7 @@ export async function LandingPage() {
       <Hero header={<Header />} />
       <main>
         <Solution />
-        <Goals initial={goals} />
+        <Goals initialGoals={goals} />
         <Steps steps={steps} />
         <Reviews items={reviews} />
         <Faq items={faq} />

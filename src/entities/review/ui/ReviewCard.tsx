@@ -1,13 +1,13 @@
 import type { Review } from "../model/types";
-import s from "./ReviewCard.module.css";
+import styles from "./ReviewCard.module.css";
 
-export function ReviewCard({ review: r }: { review: Review }) {
+export function ReviewCard({ review }: { review: Review }) {
   return (
-    <li className={s.review}>
-      <p>{r.text}</p>
+    <li className={styles.review}>
+      <p>{review.text}</p>
       <footer>
-        <strong>{r.name}</strong>
-        <span>{r.role}</span>
+        <strong>{review.name}</strong>
+        <span>{review.role}</span>
       </footer>
     </li>
   );

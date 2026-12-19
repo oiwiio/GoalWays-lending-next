@@ -2,40 +2,51 @@
 import { useCallback, useEffect, useState } from "react";
 import { useInView } from "@/shared/lib";
 
-export const stepTabId = (k: number) => `t${k + 1}`;
+export const stepTabId = (stepIndex: number) => `t${stepIndex + 1}`;
 
-/** Логика блока шагов: выбранный шаг, автопереключение, управление с клавиатуры. */
-export function useSteps(count: number, intervalMs = 5000) {
-  const [index, setIndex] = useState(0);
-  const [manual, setManual] = useState(false); // пользователь выбрал шаг сам
-  const [paused, setPaused] = useState(false); // курсор или фокус внутри блока
-  const [rootRef, inView] = useInView<HTMLDivElement>();
+/** Логика блока шагов: активный шаг, автопереключение, управление с клавиатуры. */
+export function useSteps(stepCount: number, autoplayIntervalMs = 5000) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [userPickedStep, setUserPickedStep] = useState(false); // после ручного выбора автопереключение выключено
+  const [isAutoplayPaused, setIsAutoplayPaused] = useState(false); // курсор или фокус внутри блока
+  const [rootRef, isInView] = useInView<HTMLDivElement>();
 
   useEffect(() => {
-    if (manual || paused || !inView) return;
+    if (userPickedStep || isAutoplayPaused || !isInView) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setIndex((v) => (v + 1) % count), intervalMs);
-    return () => clearInterval(t);
-  }, [manual, paused, inView, count, intervalMs]);
+    const timer = setInterval(
+      () => setActiveIndex((current) => (current + 1) % stepCount),
+      autoplayIntervalMs,
+    );
+    return () => clearInterval(timer);
+  }, [userPickedStep, isAutoplayPaused, isInView, stepCount, autoplayIntervalMs]);
 
-  const select = useCallback((n: number) => {
-    setManual(true);
-    setIndex(n);
+  const selectStep = useCallback((stepIndex: number) => {
+    setUserPickedStep(true);
+    setActiveIndex(stepIndex);
   }, []);
 
-  const onKeyDown = useCallback(
-    (e: React.KeyboardEvent, n: number) => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      const next = (n + d + count) % count;
-      select(next);
-      document.getElementById(stepTabId(next))?.focus();
+  const handleTabKeyDown = useCallback(
+    (event: React.KeyboardEvent, tabIndex: number) => {
+      const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!direction) return;
+      const nextIndex = (tabIndex + direction + stepCount) % stepCount;
+      selectStep(nextIndex);
+      document.getElementById(stepTabId(nextIndex))?.focus();
     },
-    [count, select],
+    [stepCount, selectStep],
   );
 
-  const pause = useCallback(() => setPaused(true), []);
-  const resume = useCallback(() => setPaused(false), []);
+  const pauseAutoplay = useCallback(() => setIsAutoplayPaused(true), []);
+  const resumeAutoplay = useCallback(() => setIsAutoplayPaused(false), []);
 
-  return { index, manual, rootRef, select, onKeyDown, pause, resume };
+  return {
+    activeIndex,
+    userPickedStep,
+    rootRef,
+    selectStep,
+    handleTabKeyDown,
+    pauseAutoplay,
+    resumeAutoplay,
+  };
 }

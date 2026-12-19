@@ -10,17 +10,17 @@
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 .footer p,
-.contacts a {
+.contactEmails a {
   font-size: 11px;
   color: #c9c5d6;
 }
-.contacts {
+.contactEmails {
   font-style: normal;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.contacts h4 {
+.contactEmails h4 {
   font-size: 13px;
   margin-bottom: 6px;
 }

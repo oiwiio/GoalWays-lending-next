@@ -1,20 +1,23 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { goalsQuery, selectCategories, selectVisible, type Goal } from "@/entities/goal";
+import { goalsQuery, selectCategories, selectGoalsInCategory, type Goal } from "@/entities/goal";
 import { useGoalsFilter } from "@/features/filter-goals";
 
 /** Данные секции целей: запрос (с SSR-данными), выбранная категория и готовый список. */
-export function useGoals(initial: Goal[]) {
-  const { category } = useGoalsFilter();
-  const q = useQuery({ ...goalsQuery, initialData: initial.length ? initial : undefined });
-  const all = q.data ?? [];
+export function useGoals(initialGoals: Goal[]) {
+  const { activeCategory } = useGoalsFilter();
+  const query = useQuery({
+    ...goalsQuery,
+    initialData: initialGoals.length ? initialGoals : undefined,
+  });
+  const allGoals = query.data ?? [];
 
   return {
-    categories: selectCategories(all),
-    goals: selectVisible(all, category),
-    isPending: q.isPending,
-    isError: q.isError,
-    isFetching: q.isFetching,
-    refetch: q.refetch,
+    categories: selectCategories(allGoals),
+    goals: selectGoalsInCategory(allGoals, activeCategory),
+    isPending: query.isPending,
+    isError: query.isError,
+    isFetching: query.isFetching,
+    refetch: query.refetch,
   };
 }

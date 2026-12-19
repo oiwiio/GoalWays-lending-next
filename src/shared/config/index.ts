@@ -1,1 +1,1 @@
-export { contacts, links } from "./site";
+export { contactEmails, downloadLinks } from "./siteInfo";

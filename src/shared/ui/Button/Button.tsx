@@ -1,4 +1,4 @@
-import s from "./Button.module.css";
+import styles from "./Button.module.css";
 
 type Props = {
   href: string;
@@ -9,7 +9,7 @@ type Props = {
 };
 
 export function Button({ href, variant = "primary", compact, rel, children }: Props) {
-  const cls = [s.btn, s[variant], compact && s.compact].filter(Boolean).join(" ");
+  const cls = [styles.btn, styles[variant], compact && styles.compact].filter(Boolean).join(" ");
   return (
     <a className={cls} href={href} rel={rel}>
       {children}

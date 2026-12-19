@@ -2,65 +2,73 @@
 import type { Step } from "@/entities/step";
 import { stepTabId, useSteps } from "../model/useSteps";
 import { Phone, PhoneImage } from "@/shared/ui/Phone";
-import s from "./Steps.module.css";
+import styles from "./Steps.module.css";
 
 export function Steps({ steps }: { steps: Step[] }) {
-  const { index, manual, rootRef, select, onKeyDown, pause, resume } = useSteps(steps.length);
+  const {
+    activeIndex,
+    userPickedStep,
+    rootRef,
+    selectStep,
+    handleTabKeyDown,
+    pauseAutoplay,
+    resumeAutoplay,
+  } = useSteps(steps.length);
 
   return (
-    <section className={s.wrap}>
+    <section className={styles.wrap}>
       <div
         ref={rootRef}
-        className={`container ${s.steps}`}
+        className={`container ${styles.steps}`}
         aria-labelledby="steps-title"
         data-reveal
-        onMouseEnter={pause}
-        onMouseLeave={resume}
-        onFocus={pause}
-        onBlur={resume}
+        onMouseEnter={pauseAutoplay}
+        onMouseLeave={resumeAutoplay}
+        onFocus={pauseAutoplay}
+        onBlur={resumeAutoplay}
       >
         <h2 id="steps-title" className="sr">
           Шаги до первой цели
         </h2>
         <div>
-          <div className={s.tabs} role="tablist" aria-label="Шаги">
-            {steps.map((_, k) => (
+          <div className={styles.tabs} role="tablist" aria-label="Шаги">
+            {steps.map((_, stepIndex) => (
               <button
-                key={k}
-                id={stepTabId(k)}
+                key={stepIndex}
+                id={stepTabId(stepIndex)}
                 role="tab"
-                aria-selected={k === index}
+                aria-selected={stepIndex === activeIndex}
                 aria-controls="panel"
-                tabIndex={k === index ? 0 : -1}
-                className={`${s.tab} ${k === index ? s.tabActive : ""}`}
-                onClick={() => select(k)}
-                onKeyDown={(e) => onKeyDown(e, k)}
+                tabIndex={stepIndex === activeIndex ? 0 : -1}
+                className={`${styles.tab} ${stepIndex === activeIndex ? styles.tabActive : ""}`}
+                onClick={() => selectStep(stepIndex)}
+                onKeyDown={(event) => handleTabKeyDown(event, stepIndex)}
               >
-                {k + 1}
+                {stepIndex + 1}
               </button>
             ))}
           </div>
           <div
-            key={index}
-            className={s.panel}
+            key={activeIndex}
+            className={styles.panel}
             id="panel"
             role="tabpanel"
-            aria-live={manual ? "polite" : "off"}
+            aria-live={userPickedStep ? "polite" : "off"}
           >
-            <h3>{steps[index].title}</h3>
-            <p>{steps[index].text}</p>
+            <h3>{steps[activeIndex].title}</h3>
+            <p>{steps[activeIndex].text}</p>
           </div>
         </div>
-        <div className={s.phoneWrap}>
+        <div className={styles.phoneWrap}>
           <Phone small>
-            {steps.map((st, k) => (
+            {steps.map((step, stepIndex) => (
               <PhoneImage
-                key={k}
+                key={stepIndex}
                 stacked
-                active={k === index}
-                lazy={k > 0}
-                src={`/assets/${st.image}`}
-                alt={st.alt}
+                active={stepIndex === activeIndex}
+                lazy={stepIndex > 0}
+                src={`/assets/${step.image}`}
+                alt={step.alt}
               />
             ))}
           </Phone>

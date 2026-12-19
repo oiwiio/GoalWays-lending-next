@@ -1,11 +1,11 @@
 import { Logo } from "@/shared/ui/Logo";
-import s from "./Header.module.css";
+import styles from "./Header.module.css";
 
 export function Header() {
   return (
-    <header className={`container ${s.header}`}>
+    <header className={`container ${styles.header}`}>
       <Logo />
-      <nav className={s.nav} aria-label="Основная навигация">
+      <nav className={styles.nav} aria-label="Основная навигация">
         <a href="#home">Главная</a>
         <a href="#solution">Решение</a>
         <a href="#goals">Примеры</a>

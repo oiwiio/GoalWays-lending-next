@@ -2,11 +2,11 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Steps } from "./Steps";
 
-const steps = [1, 2, 3].map((n) => ({
-  title: `Шаг ${n}`,
-  text: `Текст ${n}`,
-  image: `s${n}.jpg`,
-  alt: `alt ${n}`,
+const steps = [1, 2, 3].map((number) => ({
+  title: `Шаг ${number}`,
+  text: `Текст ${number}`,
+  image: `s${number}.jpg`,
+  alt: `alt ${number}`,
 }));
 
 // Блок «виден» сразу, чтобы заработало автопереключение

@@ -1,31 +1,37 @@
 "use client";
-import { useGoalsFilter } from "../model/store";
-import s from "./GoalsFilter.module.css";
+import { useGoalsFilter } from "../model/useGoalsFilter";
+import styles from "./GoalsFilter.module.css";
 
-type Action = { label: string; onClick: () => void; disabled?: boolean };
+type ExtraAction = { label: string; onClick: () => void; disabled?: boolean };
 
 /** Фильтр целей по категориям. Дополнительное действие (например, «Обновить») идёт последней кнопкой. */
-export function GoalsFilter({ categories, action }: { categories: string[]; action?: Action }) {
-  const { category, setCategory } = useGoalsFilter();
+export function GoalsFilter({
+  categories,
+  extraAction,
+}: {
+  categories: string[];
+  extraAction?: ExtraAction;
+}) {
+  const { activeCategory, setActiveCategory } = useGoalsFilter();
   return (
-    <div className={s.filters} role="group" aria-label="Категории целей">
-      {categories.map((c) => (
+    <div className={styles.filters} role="group" aria-label="Категории целей">
+      {categories.map((category) => (
         <button
-          key={c}
-          aria-pressed={c === category}
-          className={`${s.filter} ${c === category ? s.filterOn : ""}`}
-          onClick={() => setCategory(c)}
+          key={category}
+          aria-pressed={category === activeCategory}
+          className={`${styles.filter} ${category === activeCategory ? styles.filterOn : ""}`}
+          onClick={() => setActiveCategory(category)}
         >
-          {c}
+          {category}
         </button>
       ))}
-      {action && (
+      {extraAction && (
         <button
-          className={`${s.filter} ${s.refresh}`}
-          onClick={action.onClick}
-          disabled={action.disabled}
+          className={`${styles.filter} ${styles.refresh}`}
+          onClick={extraAction.onClick}
+          disabled={extraAction.disabled}
         >
-          {action.label}
+          {extraAction.label}
         </button>
       )}
     </div>
