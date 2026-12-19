@@ -1,4 +1,1 @@
-import { reviews } from "@/content/mock";
-import { mockResponse } from "@/lib/mock-server";
-
-export const GET = (req: Request) => mockResponse(req, reviews);
+export { reviewsGET as GET } from "@/app/api-routes";

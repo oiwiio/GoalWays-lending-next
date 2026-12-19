@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "fsd": "steiger ./src"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
@@ -26,6 +27,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@feature-sliced/steiger-plugin": "^0.8.2",
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -38,6 +40,7 @@
     "eslint-config-next": "^16.4.6",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
+    "steiger": "^0.10.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
